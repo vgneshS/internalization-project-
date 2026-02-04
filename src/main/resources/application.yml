@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: bedrock-profile-demo
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5431/bedrock_demo
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+bedrock:
+  crosscutting:
+    application-name: "profile-demo"
+  
+  auditing:
+    enabled: false
+    strategy: none
+  
+  notifications:
+    enabled: false
+  
+  security:
+    enabled: true
+    otp:
+      enabled: false
+    jwt:
+      secret: "1FMELxMIBoFRPm+gbXa1uSVQ7iYjfVsMoCMp9xe2Ozw"
+      expiration: 86400000
+
+  i18n:
+    enabled: true
+    default-locale: en
+    basenames: 
+      - i18n/messages
+    locale-param: lang
+
+  exception:
+    enabled: true
+    base-package: com.datamate.demo

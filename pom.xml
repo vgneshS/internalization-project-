@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.datamate.bedrock.framework</groupId>
+        <artifactId>parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.datamate.demo</groupId>
+    <artifactId>bedrock-profile-demo</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>Bedrock Localized Profile Demo</name>
+
+    <dependencies>
+        <!-- Bedrock Framework Master Starter -->
+        <dependency>
+            <groupId>com.datamate.bedrock.framework.common</groupId>
+            <artifactId>bedrock-crosscutting-starter</artifactId>
+        </dependency>
+
+        <!-- Database & Persistence -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.datamate.bedrock.framework.common.security</groupId>
+            <artifactId>security-websocket</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.datamate.bedrock.framework.async</groupId>
+            <artifactId>bedrock-async-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.datamate.bedrock.framework.notifications</groupId>
+            <artifactId>bedrock-notifications-starter</artifactId>
+        </dependency>
+
+        <!-- Optional but recommended utilities -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

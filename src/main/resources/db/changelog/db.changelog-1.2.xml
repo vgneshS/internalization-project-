@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.2-create-data-translations" author="bedrock-demo">
+        <createTable tableName="data_translations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="entity_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="field_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entity_id" type="VARCHAR(100)"/>
+            <column name="locale" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="translated_value" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Spanish Translations -->
+        <insert tableName="data_translations">
+            <column name="entity_name" value="UserProfile"/>
+            <column name="field_name" value="firstName"/>
+            <column name="locale" value="es"/>
+            <column name="translated_value" value="Juana"/>
+        </insert>
+        <insert tableName="data_translations">
+            <column name="entity_name" value="UserProfile"/>
+            <column name="field_name" value="lastName"/>
+            <column name="locale" value="es"/>
+            <column name="translated_value" value="García"/>
+        </insert>
+
+        <!-- Arabic Translations -->
+        <insert tableName="data_translations">
+            <column name="entity_name" value="UserProfile"/>
+            <column name="field_name" value="firstName"/>
+            <column name="locale" value="ar"/>
+            <column name="translated_value" value="جين"/>
+        </insert>
+        <insert tableName="data_translations">
+            <column name="entity_name" value="UserProfile"/>
+            <column name="field_name" value="lastName"/>
+            <column name="locale" value="ar"/>
+            <column name="translated_value" value="دو"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.0-create-user-profile" author="bedrock-demo">
+        <createTable tableName="user_profiles">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="username" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="first_name" type="VARCHAR(100)"/>
+            <column name="last_name" type="VARCHAR(100)"/>
+            <column name="email" type="VARCHAR(100)"/>
+            <column name="date_of_birth" type="DATE"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="wallet_balance" type="DECIMAL(19, 2)"/>
+            <column name="weight_kg" type="DOUBLE"/>
+            <column name="preferred_locale" type="VARCHAR(10)"/>
+        </createTable>
+
+        <insert tableName="user_profiles">
+            <column name="username" value="jane_doe"/>
+            <column name="password" value="$2a$10$ry5omBcnE5qd.QWp7EWfV.1F8/2rAtPc.yJxIfwzQCCWOqrSOm1Ka"/> <!-- BCrypt hash for 'password123' -->
+            <column name="first_name" value="Jane"/>
+            <column name="last_name" value="Doe"/>
+            <column name="email" value="jane.doe@example.com"/>
+            <column name="date_of_birth" value="1995-02-03"/>
+            <column name="phone_number" value="14155551234"/>
+            <column name="wallet_balance" value="1234.56"/>
+            <column name="weight_kg" value="68.0"/>
+            <column name="preferred_locale" value="en"/>
+        </insert>
+    </changeSet>
+    <include file="db/changelog/db.changelog-1.2.xml" relativeToChangelogFile="false"/>
+
+</databaseChangeLog>
