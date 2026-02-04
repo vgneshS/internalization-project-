@@ -24,6 +24,7 @@ public class SecurityConfig {
                                                JwtAuthenticationFilter jwtAuthenticationFilter,
                                                SecurityProperties securityProperties) throws Exception {
         http
+            .cors(org.springframework.security.config.Customizer.withDefaults())
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(authz -> {

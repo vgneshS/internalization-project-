@@ -29,34 +29,36 @@ public class I18nConfig {
      */
     @Bean
     @Primary
-    public LocaleResolver localeResolver() {
+    public LocaleResolver localeResolver(com.datamate.demo.domain.repository.UserProfileRepository repository) {
         return new AcceptHeaderLocaleResolver() {
             @Override
             public Locale resolveLocale(jakarta.servlet.http.HttpServletRequest request) {
-                // 1. Priority: Query Parameter (simulates clicking a dropdown)
+                // 1. Highest Priority: Query Parameter (simulates clicking a dropdown override)
                 String langParam = request.getParameter("lang");
                 if (langParam != null && !langParam.isEmpty()) {
-                    System.out.println("I18nConfig: Using Locale from query param: " + langParam);
                     return Locale.forLanguageTag(langParam);
                 }
 
-                // 2. Priority: Accept-Language Header
-                String header = request.getHeader("Accept-Language");
-                Locale resolved = super.resolveLocale(request);
+                // 2. Check authenticated user's preference in DB (Persistent Memory)
+                org.springframework.security.core.Authentication auth = 
+                    org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
                 
-                // 3. Fallback: Check authenticated user's preference if header is generic
-                if (header == null || header.contains("*")) {
-                    org.springframework.security.core.Authentication auth = 
-                        org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
-                    if (auth != null && auth.getPrincipal() instanceof com.datamate.bedrock.framework.common.security.vo.UserDetails userDetails) {
-                        // In a real app, we might fetch the preference from a cache or the userDetails themselves
-                        // For this demo, we'll stick to the resolved locale but log the possibility
-                        System.out.println("I18nConfig: Authenticated user found: " + userDetails.username());
+                if (auth != null && auth.getPrincipal() instanceof com.datamate.bedrock.framework.common.security.vo.UserDetails userDetails) {
+                    try {
+                        String preferred = repository.findByUsername(userDetails.username())
+                                .map(com.datamate.demo.domain.model.UserProfile::getPreferredLocale)
+                                .orElse(null);
+                        
+                        if (preferred != null && !preferred.isEmpty()) {
+                            return Locale.forLanguageTag(preferred);
+                        }
+                    } catch (Exception e) {
+                        // Fallback to header if DB fails
                     }
                 }
 
-                System.out.println("I18nConfig: Resolved Locale: " + resolved);
-                return resolved;
+                // 3. Fallback: Accept-Language Header (Browser default)
+                return super.resolveLocale(request);
             }
 
             {
