@@ -29,6 +29,12 @@ public class UserProfileController {
         profileService.savePreference(userDetails.username(), lang);
     }
 
+    @PutMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public void updateMyProfile(@AuthenticationPrincipal UserDetails userDetails, @RequestBody UserProfileDTO updateDto) {
+        profileService.updateProfile(userDetails.username(), updateDto);
+    }
+
     @GetMapping("/{username}")
     @PreAuthorize("isAuthenticated()")
     public UserProfileDTO getProfileByUsername(@PathVariable String username) {

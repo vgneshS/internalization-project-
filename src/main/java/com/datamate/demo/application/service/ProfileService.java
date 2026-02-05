@@ -60,6 +60,22 @@ public class ProfileService {
         repository.save(profile);
     }
 
+    public void updateProfile(String username, UserProfileDTO updateDto) {
+        UserProfile profile = repository.findByUsername(username)
+                .orElseThrow(() -> new BusinessException("error.user.not.found"));
+        
+        profile.setFirstName(updateDto.getFirstName());
+        profile.setLastName(updateDto.getLastName());
+        profile.setEmail(updateDto.getEmail());
+        profile.setDateOfBirth(updateDto.getDateOfBirth());
+        
+        if (updateDto.getPreferredLocale() != null) {
+            profile.setPreferredLocale(updateDto.getPreferredLocale());
+        }
+        
+        repository.save(profile);
+    }
+
     private Map<String, String> getLocalizedLabels(Locale locale) {
         Map<String, String> labels = new HashMap<>();
         labels.put("firstName", messageSource.getMessage("profile.label.name", null, locale));
