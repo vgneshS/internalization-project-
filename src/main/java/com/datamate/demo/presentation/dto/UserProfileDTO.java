@@ -32,6 +32,11 @@ public class UserProfileDTO {
 
     private LocalDate dateOfBirth;
     
+    // Raw numeric/string values for updates
+    private String phoneNumber;
+    private java.math.BigDecimal walletBalance;
+    private Double weightKg;
+    
     // Formatted fields for i18n demo
     private String formattedDateOfBirth;
     private String formattedPhoneNumber;

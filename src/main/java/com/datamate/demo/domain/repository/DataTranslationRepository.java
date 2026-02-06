@@ -8,8 +8,8 @@ import java.util.Optional;
  */
 public interface DataTranslationRepository {
     
-    Optional<DataTranslation> findByEntityNameAndFieldNameAndLocale(
-            String entityName, String fieldName, String locale);
+    Optional<DataTranslation> findByEntityNameAndFieldNameAndOriginalValueAndLocale(
+            String entityName, String fieldName, String originalValue, String locale);
             
     DataTranslation save(DataTranslation translation);
 }

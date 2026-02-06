@@ -13,7 +13,7 @@ public interface DataTranslationService {
      * 
      * @param domain The entity type (e.g., "UserProfile")
      * @param field The field name (e.g., "firstName")
-     * @param originalValue The default value from DB
+     * @param       originalValue The default value from DB
      * @param locale The target locale
      * @return The translated value
      */

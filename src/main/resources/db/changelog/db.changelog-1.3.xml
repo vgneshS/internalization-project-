@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.3-add-original-value-to-translations" author="bedrock-demo">
+        <!-- 1. Add the column as NULLABLE first -->
+        <addColumn tableName="data_translations">
+            <column name="original_value" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <!-- 2. Seed the existing translations with their original values -->
+        <update tableName="data_translations">
+            <column name="original_value" value="Jane"/>
+            <where>entity_name = 'UserProfile' AND field_name = 'firstName'</where>
+        </update>
+
+        <update tableName="data_translations">
+            <column name="original_value" value="Doe"/>
+            <where>entity_name = 'UserProfile' AND field_name = 'lastName'</where>
+        </update>
+
+        <!-- 3. Now make it NOT NULL -->
+        <addNotNullConstraint tableName="data_translations" columnName="original_value" columnDataType="VARCHAR(255)"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -28,6 +28,7 @@ public class DataTranslation {
     private String entityName; // e.g., "UserProfile"
     private String fieldName;  // e.g., "firstName"
     private String entityId;   // Optional: ID of the specific entity (if null, apply to all)
+    private String originalValue; // The source value to translate
     private String locale;     // e.g., "ar", "es"
     private String translatedValue;
 }

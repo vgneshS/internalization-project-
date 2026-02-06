@@ -41,13 +41,15 @@ public class ProfileService {
                 .lastName(dataTranslationService.translate("UserProfile", "lastName", profile.getLastName(), currentLocale))
                 .email(profile.getEmail())
                 .dateOfBirth(profile.getDateOfBirth())
+                .phoneNumber(profile.getPhoneNumber())
+                .walletBalance(profile.getWalletBalance())
+                .weightKg(profile.getWeightKg())
                 .preferredLocale(profile.getPreferredLocale())
-                // Localized Strings using Bedrock Framework
-                .formattedDateOfBirth(formatterService.formatDate(profile.getDateOfBirth(), null, currentLocale))
-                .formattedPhoneNumber(formatterService.formatPhoneNumber(new BedrockPhoneNumber(1, Long.parseLong(profile.getPhoneNumber())), null, currentLocale))
-                .formattedWalletBalance(formatterService.formatMonetaryAmount(new BedrockMonetaryAmount(profile.getWalletBalance(), "USD"), null, currentLocale))
-                // Unit Conversion Example: weightKg to lbs/kg based on Locale
-                .formattedWeight(formatWeight(profile.getWeightKg(), currentLocale))
+                // Localized Strings using Bedrock Framework (with Null Safety)
+                .formattedDateOfBirth(profile.getDateOfBirth() != null ? formatterService.formatDate(profile.getDateOfBirth(), null, currentLocale) : null)
+                .formattedPhoneNumber(formatPhone(profile.getPhoneNumber(), currentLocale))
+                .formattedWalletBalance(profile.getWalletBalance() != null ? formatterService.formatMonetaryAmount(new BedrockMonetaryAmount(profile.getWalletBalance(), "USD"), null, currentLocale) : null)
+                .formattedWeight(profile.getWeightKg() != null ? formatWeight(profile.getWeightKg(), currentLocale) : null)
                 // Add UI Labels
                 .labels(getLocalizedLabels(currentLocale))
                 .build();
@@ -64,16 +66,26 @@ public class ProfileService {
         UserProfile profile = repository.findByUsername(username)
                 .orElseThrow(() -> new BusinessException("error.user.not.found"));
         
-        profile.setFirstName(updateDto.getFirstName());
-        profile.setLastName(updateDto.getLastName());
-        profile.setEmail(updateDto.getEmail());
-        profile.setDateOfBirth(updateDto.getDateOfBirth());
-        
-        if (updateDto.getPreferredLocale() != null) {
-            profile.setPreferredLocale(updateDto.getPreferredLocale());
-        }
+        // Only update fields if they are provided (Not Null)
+        if (updateDto.getFirstName() != null) profile.setFirstName(updateDto.getFirstName());
+        if (updateDto.getLastName() != null) profile.setLastName(updateDto.getLastName());
+        if (updateDto.getEmail() != null) profile.setEmail(updateDto.getEmail());
+        if (updateDto.getDateOfBirth() != null) profile.setDateOfBirth(updateDto.getDateOfBirth());
+        if (updateDto.getPhoneNumber() != null) profile.setPhoneNumber(updateDto.getPhoneNumber());
+        if (updateDto.getWalletBalance() != null) profile.setWalletBalance(updateDto.getWalletBalance());
+        if (updateDto.getWeightKg() != null) profile.setWeightKg(updateDto.getWeightKg());
+        if (updateDto.getPreferredLocale() != null) profile.setPreferredLocale(updateDto.getPreferredLocale());
         
         repository.save(profile);
+    }
+
+    private String formatPhone(String phone, Locale locale) {
+        if (phone == null || phone.isEmpty()) return null;
+        try {
+            return formatterService.formatPhoneNumber(new BedrockPhoneNumber(1, Long.parseLong(phone.replaceAll("[^0-9]", ""))), null, locale);
+        } catch (Exception e) {
+            return phone; // Fallback to raw if parsing fails
+        }
     }
 
     private Map<String, String> getLocalizedLabels(Locale locale) {

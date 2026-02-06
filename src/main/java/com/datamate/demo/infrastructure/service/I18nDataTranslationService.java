@@ -19,9 +19,9 @@ public class I18nDataTranslationService implements DataTranslationService {
 
     @Override
     public String translate(String domain, String field, String originalValue, Locale locale) {
-        // Query the database for the translation
-        return repository.findByEntityNameAndFieldNameAndLocale(
-                domain, field, locale.getLanguage())
+        // Query the database for the translation based on original value
+        return repository.findByEntityNameAndFieldNameAndOriginalValueAndLocale(
+                domain, field, originalValue, locale.getLanguage())
                 .map(DataTranslation::getTranslatedValue)
                 .orElse(originalValue);
     }

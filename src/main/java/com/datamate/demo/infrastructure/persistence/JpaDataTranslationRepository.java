@@ -14,6 +14,6 @@ import java.util.Optional;
 public interface JpaDataTranslationRepository extends JpaRepository<DataTranslation, Long>, DataTranslationRepository {
 
     @Override
-    Optional<DataTranslation> findByEntityNameAndFieldNameAndLocale(
-            String entityName, String fieldName, String locale);
+    Optional<DataTranslation> findByEntityNameAndFieldNameAndOriginalValueAndLocale(
+            String entityName, String fieldName, String originalValue, String locale);
 }
